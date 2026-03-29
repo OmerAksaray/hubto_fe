@@ -10,9 +10,7 @@ export function ThemeController() {
 
   useEffect(() => {
     const storedTheme = readThemeFromStorage();
-    if (storedTheme) {
-      dispatch(setTheme(storedTheme));
-    }
+    dispatch(setTheme(storedTheme));
   }, [dispatch]);
 
   useEffect(() => {

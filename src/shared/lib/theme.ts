@@ -1,10 +1,11 @@
 import type { ThemePreference } from "@/app/store/slices/preferences-slice";
 
 export const THEME_STORAGE_KEY = "hubto-theme";
+export const DEFAULT_THEME: ThemePreference = "dark";
 
-export const readThemeFromStorage = (): ThemePreference | null => {
+export const readThemeFromStorage = (): ThemePreference => {
   if (typeof window === "undefined") {
-    return null;
+    return DEFAULT_THEME;
   }
 
   const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -12,7 +13,7 @@ export const readThemeFromStorage = (): ThemePreference | null => {
     return stored;
   }
 
-  return null;
+  return DEFAULT_THEME;
 };
 
 export const applyThemeToDocument = (theme: ThemePreference): void => {
