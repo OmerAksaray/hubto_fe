@@ -1,75 +1,33 @@
-# React + TypeScript + Vite
+# HubTo.FE
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + TypeScript + shadcn/ui + Tailwind tabanli frontend.
 
-Currently, two official plugins are available:
+## Environment Kurulumu
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. `.env.example` dosyasini referans alin.
+2. Lokal gelistirme icin `.env.development` olusturun.
 
-## React Compiler
+Ornek:
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+VITE_APP_NAME=HubTo Developer Platform
+VITE_API_URL=http://localhost:5005/api
+VITE_USE_MOCK_API=true
+VITE_MOCK_API_DELAY_MS=220
+VITE_AUTH_BYPASS_ENABLED=true
+VITE_AUTH_BYPASS_ADMIN_USERNAME=admin
+VITE_AUTH_BYPASS_ADMIN_PASSWORD=admin12345
+VITE_AUTH_BYPASS_ADMIN_EMAIL=admin@local.dev
+VITE_AUTH_BYPASS_ADMIN_DISPLAY_NAME=Administrator
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Not:
+- `VITE_*` degiskenleri istemciye aciktir. Gercek gizli anahtarlar frontend'e konulmamalidir.
+- Backend kapaliyken `VITE_AUTH_BYPASS_ENABLED=true` ile admin bypass login aktif olur.
+- Backend kapaliyken sayfa verisi icin `VITE_USE_MOCK_API=true` acik olmalidir.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scriptler
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `npm run dev`: development sunucusu
+- `npm run check`: lint + typecheck
+- `npm run build`: production build
